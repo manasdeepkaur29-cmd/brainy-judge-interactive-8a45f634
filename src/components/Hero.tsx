@@ -29,7 +29,9 @@ export function Hero() {
             preload="auto"
           />
         </div>
-        <div className="absolute inset-0 bg-background/55" />
+        <div className="absolute inset-0 bg-background/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-background/20" />
+
 
         <div
           className="halo pointer-events-none absolute h-[70vmax] w-[70vmax] opacity-60 transition-transform duration-500 ease-out"
