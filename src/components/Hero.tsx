@@ -1,5 +1,6 @@
 import { usePointer } from "@/hooks/use-motion";
 import brainVideo from "@/assets/brain-reveal.mp4.asset.json";
+import brainPoster from "@/assets/brain-box.jpg.asset.json";
 
 export function Hero() {
   const p = usePointer();
@@ -12,11 +13,15 @@ export function Hero() {
           className="absolute inset-[-6%] transition-transform duration-300 ease-out will-change-transform"
           style={{
             transform: `translate3d(${p.x * -26}px, ${p.y * -26}px, 0) scale(1.08)`,
+            backgroundImage: `url(${brainPoster.url})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
           }}
         >
           <video
             className="h-full w-full object-cover"
             src={brainVideo.url}
+            poster={brainPoster.url}
             autoPlay
             loop
             muted
@@ -25,6 +30,7 @@ export function Hero() {
           />
         </div>
         <div className="absolute inset-0 bg-background/55" />
+
         <div
           className="halo pointer-events-none absolute h-[70vmax] w-[70vmax] opacity-60 transition-transform duration-500 ease-out"
           style={{
