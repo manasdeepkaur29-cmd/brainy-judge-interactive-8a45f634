@@ -59,23 +59,20 @@ export function BrainSequence() {
                   {Array.from({ length: 26 }).map((_, i) => {
                     const a = (i / 26) * Math.PI * 2;
                     const r = 60 + (i % 5) * 16;
+                    const x = Number((200 + Math.cos(a) * r).toFixed(2));
+                    const y = Number((200 + Math.sin(a) * r).toFixed(2));
                     return (
                       <g key={i}>
                         <line
                           x1={200}
                           y1={200}
-                          x2={200 + Math.cos(a) * r}
-                          y2={200 + Math.sin(a) * r}
+                          x2={x}
+                          y2={y}
                           stroke="var(--primary-glow)"
                           strokeOpacity={0.35}
                           strokeWidth={1}
                         />
-                        <circle
-                          cx={200 + Math.cos(a) * r}
-                          cy={200 + Math.sin(a) * r}
-                          r={2.4}
-                          fill="var(--primary-glow)"
-                        />
+                        <circle cx={x} cy={y} r={2.4} fill="var(--primary-glow)" />
                       </g>
                     );
                   })}
