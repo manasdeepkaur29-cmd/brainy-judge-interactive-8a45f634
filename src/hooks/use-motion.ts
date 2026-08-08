@@ -66,8 +66,8 @@ export function useInView<T extends HTMLElement>(threshold = 0.25) {
     const el = ref.current;
     if (!el) return;
     const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setInView(true);
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) setInView(true);
       },
       { threshold },
     );
