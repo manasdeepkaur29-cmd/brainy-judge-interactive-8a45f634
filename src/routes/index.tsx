@@ -1,24 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SiteNav } from "@/components/SiteNav";
+import { Hero } from "@/components/Hero";
+import { BrainSequence } from "@/components/BrainSequence";
+import { CurriculumExplorer } from "@/components/CurriculumExplorer";
+import { InterviewDemo } from "@/components/InterviewDemo";
+import { SiteFooter } from "@/components/SiteFooter";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "InterviewX — AI Interview Agent for AI Cohort graduates";
+const description =
+  "InterviewX runs grounded, multi-turn technical interviews from a candidate's real 31-day mission history, then issues a scorecard of strengths, gaps and next steps.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main id="top">
+      <SiteNav />
+      <Hero />
+      <BrainSequence />
+      <CurriculumExplorer />
+      <InterviewDemo />
+      <SiteFooter />
+    </main>
   );
 }
